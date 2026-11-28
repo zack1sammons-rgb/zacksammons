@@ -795,7 +795,7 @@
   new MutationObserver(() => { if (!phone.classList.contains('playing')) endOff(); }).observe(phone, { attributes: true, attributeFilter: ['class'] });
   document.getElementById('endAgain').addEventListener('click', () => { endOff(); phone.classList.add('playing'); phoneVideo.currentTime = 0; phoneVideo.play().catch(() => {}); });
   document.getElementById('endLink').addEventListener('click', e => {
-    e.preventDefault(); endOff(); phone.classList.remove('playing');
+    e.preventDefault(); phoneVideo.pause(); endOff(); phone.classList.remove('playing');
     const f = document.getElementById('h-app');
     f.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); f.focus({ preventScroll: true });
   });
