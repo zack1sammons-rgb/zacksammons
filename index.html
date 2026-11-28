@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#111113">
 <meta name="color-scheme" content="dark">
 <title>Zack Sammons | UGC Creator</title>
-<meta name="description" content="Zack Sammons makes UGC ads that feel native on your FYP, for brands like Amazon, Burger King and Tylenol.">
+<meta name="description" content="Send Zack Sammons a link to your app. You get five scripts with 5 unique hooks, then 25 filmed deliverables back the same day.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FF5C7A'/%3E%3C/svg%3E">
 <script>
   document.documentElement.classList.add('js');
@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/phone-photo.jpg">
+<link rel="preconnect" href="https://api.web3forms.com">
+<link rel="preload" as="image" href="videos/posters/pitch.jpg">
 <style>
   /*
     Design read: personal portfolio for brand marketers who open it from a DM or an email, mostly on a phone,
@@ -420,6 +421,94 @@
     .phone, .phone.playing { transition: none; }
     .about-video .media, .about-video .media.playing { transition: none; }
   }
+  /* ---------- Sales draft, 2026-11-28: offer in the hero, proof under it, steps, ladder ---------- */
+  .hero h1 { font-size: clamp(32px, 4.2vw, 62px); }
+  .hero-sub { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: var(--muted); margin-top: 20px; max-width: 40ch; }
+  .hero-ctas { display: block; margin-top: 28px; }
+  .hero-form { margin-top: 0; max-width: 560px; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+  .hero-form .btn, .hero-form .form-note { grid-column: 1 / -1; }
+  .hero-form .form-note:empty { margin-top: -14px; }
+  @media (max-width: 759px) {
+    .hero { gap: 40px; }
+    .hero-form { grid-template-columns: 1fr; }
+    .hero-form .btn { justify-self: stretch; justify-content: center; }
+  }
+  @media (min-width: 760px) and (max-width: 1239px) { .hero h1 .line { display: inline; white-space: normal; } }
+  @media (max-width: 959px) { .hero-form { grid-template-columns: 1fr; } }
+  .screen-caption { max-width: 100%; }
+
+  /* End card: when the pitch video finishes, the call to action covers the phone screen and the whole card is a link */
+  .phone-wrap { position: relative; }
+  .endcard {
+    position: absolute; inset: 10px; z-index: 4; border-radius: 32px; padding: 22px;
+    display: grid; align-content: center; justify-items: center; gap: 18px; text-align: center;
+    background: #111113; transform: scale(1.06);
+    opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 0s linear 400ms;
+  }
+  .endcard.on { opacity: 1; visibility: visible; transition: opacity 400ms ease; }
+  .endcard p { font-weight: 800; font-stretch: 112%; font-size: 22px; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+  .endcard .btn::after { content: ''; position: absolute; inset: 0; border-radius: 32px; }
+  /* no press-scale here: a transform would make the button the ::after's containing block and shrink the hit area mid-click */
+  .endcard .btn:active { transform: none; }
+  .endcard .again { position: relative; z-index: 1; min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) { .endcard .again:hover { color: var(--text); } }
+  @media (max-width: 759px) { .phone-wrap { justify-self: center; } }
+  @media (prefers-reduced-motion: reduce) { .endcard, .endcard.on { transition: none; } }
+
+  .proof {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: end;
+    gap: clamp(28px, 6vw, 96px); padding: clamp(40px, 6vw, 72px) var(--pad) 0;
+  }
+  .proof .stat { border-top: 0; padding-top: 0; }
+  .proof-line { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: var(--muted); max-width: 30ch; justify-self: end; }
+  @media (max-width: 859px) {
+    .proof { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+    .proof-line { grid-column: 1 / -1; justify-self: start; }
+  }
+
+  .about-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr); }
+  .steps { list-style: none; counter-reset: step; margin-top: 36px; max-width: 640px; }
+  .steps li {
+    counter-increment: step; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); column-gap: 8px;
+    padding: 18px 0; border-top: 1px solid var(--line);
+  }
+  .steps li::before {
+    content: counter(step); grid-row: 1 / span 2; font-weight: 800; font-stretch: 112%;
+    font-size: 28px; line-height: 1.1; color: var(--coral); font-variant-numeric: tabular-nums;
+  }
+  .step-what { font-size: clamp(18px, 1.5vw, 21px); font-weight: 700; line-height: 1.35; }
+  .step-when { grid-column: 2; margin-top: 4px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 859px) { .about-row { grid-template-columns: 1fr; } }
+
+  .offer { border-top: 1px solid var(--line); }
+  .ladder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-top: 48px; }
+  .rung { padding: clamp(22px, 3vw, 36px); border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .rung h3 { font-weight: 800; font-stretch: 112%; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.02em; line-height: 1.15; }
+  .rung p { margin-top: 12px; color: var(--muted); max-width: 44ch; }
+  .rung-wide {
+    grid-column: 1 / -1; border-color: rgba(255, 92, 122, 0.55);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: center;
+  }
+  .rung-wide h3, .rung-wide p { grid-column: 1; }
+  .rung-wide .btn { grid-column: 2; grid-row: 1 / span 2; }
+  .addons { margin-top: 24px; color: var(--muted); }
+  @media (max-width: 759px) {
+    .ladder { grid-template-columns: 1fr; }
+    .rung-wide { grid-template-columns: 1fr; }
+    .rung-wide .btn { grid-column: 1; grid-row: auto; margin-top: 20px; justify-self: start; }
+  }
+
+  /* Phone feel: a long press on a link button should not open the iOS link preview */
+  a.btn { -webkit-touch-callout: none; }
+
+  /* Heartbeat line on a phone: the row stacks, so the line sits behind the video at the bottom and never crosses the steps */
+  @media (max-width: 859px) {
+    .ecg {
+      --vid-w: min(320px, 100vw - 2 * var(--pad));
+      top: auto; bottom: calc(clamp(80px, 11vw, 140px) + ((var(--vid-w) - 18px) * 16 / 9 + 18px) / 2);
+      transform: translateY(50%);
+    }
+  }
 </style>
 </head>
 <body>
@@ -428,7 +517,7 @@
 
 <header class="nav" id="nav">
   <a href="#hero" class="logo" translate="no" aria-label="Zack Sammons, back to top">ZACK SAMMONS<span>.</span></a>
-  <a href="#contact" class="btn btn-ghost">Work with me</a>
+  <a href="#contact" class="btn btn-ghost">Send my app</a>
 </header>
 
 <main>
@@ -436,30 +525,60 @@
     <div class="dots" aria-hidden="true"></div>
     <div class="glow" aria-hidden="true"></div>
     <div class="hero-copy">
-      <h1 class="display split"><span class="line">I make brands feel</span> <span class="line"><em>native</em> on your FYP.</span></h1>
+      <h1 class="display split"><span class="line">25 filmed deliverables</span> <span class="line">for your app, the <em>same day.</em></span></h1>
+      <p class="hero-sub">Send me your app. You’ll get five scripts with 5 unique hooks, and nothing is filmed until you like them.</p>
       <div class="hero-ctas">
-        <a href="#about" class="btn btn-coral">See why it works <span class="arrow arrow-down" aria-hidden="true">↓</span></a>
-        <a href="#contact" class="btn btn-ghost">Work with me</a>
+        <form class="inquiry hero-form" novalidate>
+          <input type="hidden" name="access_key" value="173d12e7-4f9c-4ab0-b194-b8ff0d821f1b">
+          <input type="hidden" name="subject" value="New app link from your portfolio site">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="field">
+            <label for="h-app">Your app link</label>
+            <input id="h-app" name="app_link" type="text" inputmode="url" placeholder="yourapp.com" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+          </div>
+          <div class="field">
+            <label for="h-email">Your email</label>
+            <input id="h-email" name="email" type="email" placeholder="jordan@yourapp.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" required>
+          </div>
+          <button type="submit" class="btn btn-coral">Send my app <span class="arrow arrow-right" aria-hidden="true">→</span></button>
+          <p class="form-note" id="h-note" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
-    <button class="phone" id="phone" type="button" aria-label="Play the AppBlock ad">
+    <div class="phone-wrap">
+    <button class="phone" id="phone" type="button" aria-label="Play my 26 second pitch">
       <span class="screen">
-        <img src="images/phone-photo.jpg" alt="" width="700" height="1257" fetchpriority="high">
-        <video id="phoneVideo" loop playsinline preload="none" poster="videos/posters/appblock.jpg" src="videos/appblock.mp4"></video>
-        <span class="screen-ui">
-          <span class="screen-like"><b>♥</b>128K</span>
-          <span class="screen-caption">“wait why’s he so handsome?”</span>
-        </span>
+        <img src="videos/posters/pitch.jpg" alt="" width="720" height="1280" fetchpriority="high">
+        <video id="phoneVideo" playsinline preload="none" poster="videos/posters/pitch.jpg" src="videos/pitch.mp4"></video>
+        <span class="screen-ui"><span class="screen-caption">The whole offer in 26 seconds</span></span>
         <span class="play" aria-hidden="true">▶</span>
       </span>
     </button>
+    <div class="endcard" id="endcard">
+      <p>Curious what this would look like for you?</p>
+      <a class="btn btn-coral" id="endLink" href="#h-app">Send me your app <span class="arrow arrow-right" aria-hidden="true">→</span></a>
+      <button class="again" id="endAgain" type="button">Watch again</button>
+    </div>
+    </div>
   </section>
 
   <div class="logos" id="logos">
     <div class="logos-track">
-      <img src="images/marquee/amazon.png" alt="Amazon" width="684" height="213" loading="lazy"><img class="tall" src="images/marquee/burgerking.png" alt="Burger King" width="447" height="438" loading="lazy"><img src="images/marquee/strava.png" alt="Strava" width="903" height="196" loading="lazy"><img src="images/marquee/huel.png" alt="Huel" width="300" height="109" loading="lazy"><img src="images/marquee/kalshi.png" alt="Kalshi" width="590" height="161" loading="lazy"><img src="images/marquee/drsquatch.png" alt="Dr. Squatch" width="2043" height="736" loading="lazy"><img src="images/marquee/orangetheory.png" alt="Orangetheory" width="789" height="198" loading="lazy"><img src="images/marquee/nzxt.png" alt="NZXT" width="3318" height="847" loading="lazy"><img src="images/marquee/stockx.png" alt="StockX" width="494" height="104" loading="lazy"><img src="images/marquee/tylenol.png" alt="Tylenol" width="967" height="284" loading="lazy"><img src="images/marquee/nello.png" alt="Nello" width="1838" height="634" loading="lazy"><img src="images/marquee/g2g.png" alt="G2G Protein Bar" width="771" height="286" loading="lazy"><img src="images/marquee/nectar.png" alt="Nectar" width="2000" height="330" loading="lazy"><img src="images/marquee/microsoft.png" alt="Microsoft" width="606" height="109" loading="lazy">
-      <img aria-hidden="true" src="images/marquee/amazon.png" alt="" width="684" height="213" loading="lazy"><img aria-hidden="true" class="tall" src="images/marquee/burgerking.png" alt="" width="447" height="438" loading="lazy"><img aria-hidden="true" src="images/marquee/strava.png" alt="" width="903" height="196" loading="lazy"><img aria-hidden="true" src="images/marquee/huel.png" alt="" width="300" height="109" loading="lazy"><img aria-hidden="true" src="images/marquee/kalshi.png" alt="" width="590" height="161" loading="lazy"><img aria-hidden="true" src="images/marquee/drsquatch.png" alt="" width="2043" height="736" loading="lazy"><img aria-hidden="true" src="images/marquee/orangetheory.png" alt="" width="789" height="198" loading="lazy"><img aria-hidden="true" src="images/marquee/nzxt.png" alt="" width="3318" height="847" loading="lazy"><img aria-hidden="true" src="images/marquee/stockx.png" alt="" width="494" height="104" loading="lazy"><img aria-hidden="true" src="images/marquee/tylenol.png" alt="" width="967" height="284" loading="lazy"><img aria-hidden="true" src="images/marquee/nello.png" alt="" width="1838" height="634" loading="lazy"><img aria-hidden="true" src="images/marquee/g2g.png" alt="" width="771" height="286" loading="lazy"><img aria-hidden="true" src="images/marquee/nectar.png" alt="" width="2000" height="330" loading="lazy"><img aria-hidden="true" src="images/marquee/microsoft.png" alt="" width="606" height="109" loading="lazy">
+      <img src="images/marquee/amazon.png" alt="Amazon" width="684" height="213" loading="lazy"><img class="tall" src="images/marquee/burgerking.png" alt="Burger King" width="447" height="438" loading="lazy"><img src="images/marquee/strava.png" alt="Strava" width="903" height="196" loading="lazy"><img src="images/marquee/huel.png" alt="Huel" width="300" height="109" loading="lazy"><img src="images/marquee/kalshi.png" alt="Kalshi" width="590" height="161" loading="lazy"><img src="images/marquee/drsquatch.png" alt="Dr. Squatch" width="2043" height="736" loading="lazy"><img src="images/marquee/orangetheory.png" alt="Orangetheory" width="789" height="198" loading="lazy"><img src="images/marquee/nzxt.png" alt="NZXT" width="3318" height="847" loading="lazy"><img src="images/marquee/stockx.png" alt="StockX" width="494" height="104" loading="lazy"><img src="images/marquee/tylenol.png" alt="Tylenol" width="967" height="284" loading="lazy"><img src="images/marquee/nello.png" alt="Nello" width="1838" height="634" loading="lazy"><img src="images/marquee/g2g.png" alt="G2G Protein Bar" width="771" height="286" loading="lazy"><img src="images/marquee/nectar.png" alt="Nectar" width="2000" height="330" loading="lazy"><img src="images/marquee/microsoft.png" alt="Microsoft" width="606" height="109" loading="lazy"><img class="tall" src="images/marquee/logitech.png" alt="Logitech" width="349" height="240" loading="lazy">
+      <img aria-hidden="true" src="images/marquee/amazon.png" alt="" width="684" height="213" loading="lazy"><img aria-hidden="true" class="tall" src="images/marquee/burgerking.png" alt="" width="447" height="438" loading="lazy"><img aria-hidden="true" src="images/marquee/strava.png" alt="" width="903" height="196" loading="lazy"><img aria-hidden="true" src="images/marquee/huel.png" alt="" width="300" height="109" loading="lazy"><img aria-hidden="true" src="images/marquee/kalshi.png" alt="" width="590" height="161" loading="lazy"><img aria-hidden="true" src="images/marquee/drsquatch.png" alt="" width="2043" height="736" loading="lazy"><img aria-hidden="true" src="images/marquee/orangetheory.png" alt="" width="789" height="198" loading="lazy"><img aria-hidden="true" src="images/marquee/nzxt.png" alt="" width="3318" height="847" loading="lazy"><img aria-hidden="true" src="images/marquee/stockx.png" alt="" width="494" height="104" loading="lazy"><img aria-hidden="true" src="images/marquee/tylenol.png" alt="" width="967" height="284" loading="lazy"><img aria-hidden="true" src="images/marquee/nello.png" alt="" width="1838" height="634" loading="lazy"><img aria-hidden="true" src="images/marquee/g2g.png" alt="" width="771" height="286" loading="lazy"><img aria-hidden="true" src="images/marquee/nectar.png" alt="" width="2000" height="330" loading="lazy"><img aria-hidden="true" src="images/marquee/microsoft.png" alt="" width="606" height="109" loading="lazy"><img aria-hidden="true" class="tall" src="images/marquee/logitech.png" alt="" width="349" height="240" loading="lazy">
     </div>
+  </div>
+
+  <div class="proof" id="proof">
+    <div class="stat reveal" style="--i:0">
+      <div class="stat-num"><span class="count" data-to="59" data-dec="0">59</span><em>M+</em></div>
+      <div class="stat-label">Video Plays</div>
+    </div>
+    <div class="stat reveal" style="--i:2">
+      <div class="stat-num"><span class="count" data-to="58.78" data-dec="2">58.78</span><em>%</em></div>
+      <div class="stat-label">Hold Rate</div>
+    </div>
+    <p class="proof-line reveal" style="--i:3">Made for billion dollar brands like Amazon, Burger&nbsp;King, and even Tylenol.</p>
   </div>
 
   <section class="section about" id="about">
@@ -467,19 +586,14 @@
     <div class="about-row">
       <div class="about-copy">
         <h2 class="display split">Most UGC ads are dying.</h2>
-        <p class="lead reveal">We’ve all built internal ad blockers. We skip. We scroll. We zone out. Snap creatives are outperforming everything.</p>
+        <p class="lead reveal">We’ve all built internal ad blockers. We skip. We scroll. We zone out.</p>
         <p class="pitch reveal">Let me build an ad for you that doesn’t feel like an ad (but still sells like crazy):</p>
-        <p class="body reveal">I make ads that perform because people watch it for entertainment, but relate to a problem and are given the best fix (your product). This works for billion dollar brands like Amazon, Burger&nbsp;King, and even Tylenol.</p>
-      </div>
-      <div class="stats">
-        <div class="stat reveal" style="--i:0">
-          <div class="stat-num"><span class="count" data-to="43" data-dec="0">43</span><em>M+</em></div>
-          <div class="stat-label">Video Plays</div>
-        </div>
-        <div class="stat reveal" style="--i:2">
-          <div class="stat-num"><span class="count" data-to="58.78" data-dec="2">58.78</span><em>%</em></div>
-          <div class="stat-label">Hold Rate</div>
-        </div>
+        <ol class="steps">
+          <li class="reveal" style="--i:0"><span class="step-what">Send me a link to your app.</span><span class="step-when">Takes a minute</span></li>
+          <li class="reveal" style="--i:1"><span class="step-what">You get five scripts with 5 unique hooks.</span><span class="step-when">You approve them first</span></li>
+          <li class="reveal" style="--i:2"><span class="step-what">Once you like them, you get 25 filmed deliverables back.</span><span class="step-when">Same day</span></li>
+          <li class="reveal" style="--i:3"><span class="step-what">Put them into Meta and start A/B testing.</span><span class="step-when">A winning ad in a couple hours</span></li>
+        </ol>
       </div>
       <div class="about-video reveal" style="--i:3">
         <div class="media"><video preload="none" playsinline poster="videos/posters/about-feature.jpg" src="videos/about-feature.mp4"></video><button class="media-play" type="button" aria-label="Play featured ad"><span class="play" aria-hidden="true">▶</span></button></div>
@@ -498,27 +612,47 @@
     <div class="reel-wrap"><ul class="reel" id="reel" aria-label="Past work"></ul></div>
   </section>
 
+  <section class="section offer" id="offer">
+    <h2 class="display split">Three ways to work with me.</h2>
+    <div class="ladder">
+      <article class="rung reveal" style="--i:0">
+        <h3>Scripts first</h3>
+        <p>Five scripts with 5 unique hooks, written for your app. You read them before anything is filmed.</p>
+      </article>
+      <article class="rung reveal" style="--i:1">
+        <h3>The 25</h3>
+        <p>Every script filmed with every hook. 25 deliverables back the same day, ready to put into Meta.</p>
+      </article>
+      <article class="rung rung-wide reveal" style="--i:2">
+        <h3>New ads every month</h3>
+        <p>A new batch each month, so you always have a fresh ad to test against your winner.</p>
+        <a href="#contact" class="btn btn-coral">Send my app <span class="arrow arrow-right" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <p class="addons reveal">You can add edited versions, extra hooks, and usage rights for paid ads.</p>
+  </section>
+
   <section class="section contact" id="contact" data-spotlight>
     <div class="dots" aria-hidden="true"></div>
     <div class="glow" aria-hidden="true"></div>
     <h2 class="display split">Your product could be <em>everywhere.</em> Want to make that happen?</h2>
     <div class="contact-grid">
       <div class="form-card reveal">
-        <p class="sub">Fill in the details and I’ll reach out!</p>
-        <form id="inquiry" novalidate>
+        <p class="sub">Send your app link and I’ll reply the same day.</p>
+        <form class="inquiry" novalidate>
           <input type="hidden" name="access_key" value="173d12e7-4f9c-4ab0-b194-b8ff0d821f1b">
-          <input type="hidden" name="subject" value="New UGC inquiry from your portfolio site">
+          <input type="hidden" name="subject" value="New app link from your portfolio site">
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
           <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="jordan@brand.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="formNote" required>
+            <label for="c-app">Your app link</label>
+            <input id="c-app" name="app_link" type="text" inputmode="url" placeholder="yourapp.com" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
           </div>
           <div class="field">
-            <label for="details">What brand are you growing?</label>
-            <textarea id="details" name="message" autocomplete="off" placeholder="Tell me about the product, timeline, and budget range…"></textarea>
+            <label for="c-email">Your email</label>
+            <input id="c-email" name="email" type="email" placeholder="jordan@yourapp.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" required>
           </div>
-          <button type="submit" class="btn btn-coral" id="submitBtn">Send inquiry <span class="arrow arrow-right" aria-hidden="true">→</span></button>
-          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-coral">Send my app <span class="arrow arrow-right" aria-hidden="true">→</span></button>
+          <p class="form-note" id="c-note" role="status" aria-live="polite"></p>
         </form>
       </div>
       <div class="reveal" style="--i:2">
@@ -626,7 +760,7 @@
   // Nav turns solid once the hero scrolls away
   const nav = document.getElementById('nav');
   new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
-    .observe(document.querySelector('.hero-copy'));
+    .observe(document.querySelector('.hero h1'));
 
   // Coral dots light up under the cursor (mouse only)
   if (finePointer && !reduceMotion) {
@@ -649,8 +783,21 @@
   setTimeout(() => phone.classList.add('settled'), 1500);
   phone.addEventListener('click', () => {
     const on = phone.classList.toggle('playing');
-    phone.setAttribute('aria-label', on ? 'Pause the AppBlock ad' : 'Play the AppBlock ad');
+    phone.setAttribute('aria-label', on ? 'Pause my pitch' : 'Play my 26 second pitch');
     if (on) { phoneVideo.currentTime = 0; phoneVideo.play().catch(() => {}); } else { phoneVideo.pause(); }
+  });
+  const endcard = document.getElementById('endcard');
+  const endOff = () => endcard.classList.remove('on');
+  phoneVideo.addEventListener('ended', () => { endcard.classList.add('on'); phone.setAttribute('aria-label', 'Play my 26 second pitch'); });
+  // The video ends on its own outro card; the clickable copy fades in over it as soon as that card is up
+  phoneVideo.addEventListener('timeupdate', () => { if (!phoneVideo.paused && phoneVideo.duration && phoneVideo.currentTime >= phoneVideo.duration - 2.6) endcard.classList.add('on'); });
+  phoneVideo.addEventListener('play', endOff);
+  new MutationObserver(() => { if (!phone.classList.contains('playing')) endOff(); }).observe(phone, { attributes: true, attributeFilter: ['class'] });
+  document.getElementById('endAgain').addEventListener('click', () => { endOff(); phone.classList.add('playing'); phoneVideo.currentTime = 0; phoneVideo.play().catch(() => {}); });
+  document.getElementById('endLink').addEventListener('click', e => {
+    e.preventDefault(); endOff(); phone.classList.remove('playing');
+    const f = document.getElementById('h-app');
+    f.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); f.focus({ preventScroll: true });
   });
 
   // Past work, in his order: StockX, AppBlock and Gratitude+ lead. Two copies make the loop seamless.
@@ -741,35 +888,42 @@
     });
   }
 
-  // Web3Forms: sends the inquiry straight to Zack's inbox
-  const form = document.getElementById('inquiry');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    const note = document.getElementById('formNote');
-    if (!form.email.checkValidity()) {
-      form.email.setAttribute('aria-invalid', 'true');
-      note.textContent = 'Add an email so I can reply.';
-      form.email.focus();
-      return;
-    }
-    form.email.removeAttribute('aria-invalid');
-    btn.disabled = true; btn.textContent = 'Sending…'; note.textContent = '';
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const result = await res.json();
-      if (!result.success) throw new Error(result.message || 'Something went wrong');
-      btn.textContent = 'Sent ✓';
-      note.textContent = 'Got it. I’ll reply same day.';
-      form.reset();
-    } catch (err) {
-      btn.disabled = false; btn.innerHTML = 'Send inquiry <span class="arrow arrow-right" aria-hidden="true">→</span>';
-      note.textContent = 'Something went wrong sending that. Try again, or email Zack1Sammons@gmail.com directly.';
-    }
+  // Web3Forms: sends the app link straight to Zack's inbox. The hero form and the contact form share this.
+  const SEND = 'Send my app <span class="arrow arrow-right" aria-hidden="true">→</span>';
+  document.querySelectorAll('form.inquiry').forEach(form => {
+    const btn = form.querySelector('button[type=submit]');
+    const note = form.querySelector('.form-note');
+    form.addEventListener('input', e => {
+      if (!e.target.hasAttribute('aria-invalid')) return;
+      e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); note.textContent = '';
+    });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const bad = !form.app_link.value.trim() ? form.app_link : !form.email.checkValidity() ? form.email : null;
+      [form.app_link, form.email].forEach(f => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
+      if (bad) {
+        bad.setAttribute('aria-invalid', 'true'); bad.setAttribute('aria-describedby', note.id);
+        note.textContent = bad === form.email ? 'Add an email so I can reply.' : 'Add your app link so I know what to write for.';
+        bad.focus();
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Sending…'; note.textContent = '';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const result = await res.json();
+        if (!result.success) throw new Error(result.message || 'Something went wrong');
+        btn.textContent = 'Sent ✓';
+        note.textContent = 'Got it. I’ll reply same day.';
+        form.reset();
+      } catch (err) {
+        btn.disabled = false; btn.innerHTML = SEND;
+        note.textContent = 'Something went wrong sending that. Try again, or email Zack1Sammons@gmail.com directly.';
+      }
+    });
   });
 </script>
 
