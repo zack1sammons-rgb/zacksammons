@@ -816,10 +816,16 @@
   phone.addEventListener('click', () => {
     const on = phone.classList.toggle('playing');
     phone.setAttribute('aria-label', on ? 'Pause my pitch' : 'Play my 26 second pitch');
-    if (on) { if (phoneVideo.ended || !phoneVideo.duration || phoneVideo.currentTime >= phoneVideo.duration - 0.1) phoneVideo.currentTime = 0; phoneVideo.play().catch(() => {}); } else { phoneVideo.pause(); }
+    if (on) { if (phoneVideo.ended || !phoneVideo.duration || phoneVideo.currentTime >= phoneVideo.duration - 0.1) phoneVideo.currentTime = 0; phoneVideo.play().catch(() => {}); } else { phone.classList.add('paused'); phoneVideo.pause(); }
   });
-  // 2026-11-30: a tap while it plays pauses and holds the frame; the next tap carries on from there (it used to restart)
-  phoneVideo.addEventListener('pause', () => { if (!phoneVideo.ended && phoneVideo.currentTime > 0.1 && phoneVideo.currentTime < phoneVideo.duration - 0.1) phone.classList.add('paused'); });
+  // 2026-11-30: a tap while it plays pauses and holds the frame; the next tap carries on from there (it used to restart).
+  // 'paused' goes on in the same step that takes 'playing' off. It used to wait for the pause event, so the phone frame flashed back for a moment.
+  // A click anywhere else on the page puts the phone back and forgets the place (his word 2026-11-30: do not save where you were).
+  document.addEventListener('click', e => {
+    if (e.target.closest('.phone-wrap') || !(phone.classList.contains('playing') || phone.classList.contains('paused'))) return;
+    phoneVideo.pause(); phoneVideo.currentTime = 0; phone.classList.remove('playing', 'paused');
+    phone.setAttribute('aria-label', 'Play my 26 second pitch');
+  });
   phoneVideo.addEventListener('play', () => phone.classList.remove('paused'));
   phoneVideo.addEventListener('ended', () => phone.classList.remove('paused'));
   const endcard = document.getElementById('endcard');
