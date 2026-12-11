@@ -5,10 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Shoot Sheets</title>
-<script>location.replace('https://claude.ai/artifact/GEQUEXkuQCYJWpHmbpNEFX' + location.hash);</script>
-<style>body{background:#111;color:#eee;font:16px system-ui;padding:24px}a{color:#fff}</style>
+<style>
+body{margin:0;background:#111;color:#eee;font:17px/1.4 system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+main{padding:24px 16px;max-width:420px;width:100%;box-sizing:border-box;text-align:center}
+h1{font-size:22px;margin:0 0 20px}
+a.btn{display:block;padding:16px;border-radius:12px;background:#fff;color:#111;font-weight:700;text-decoration:none;margin:12px 0}
+a.alt{background:transparent;color:#eee;border:1px solid #444;font-weight:500}
+p{color:#999;font-size:14px}
+</style>
 </head>
 <body>
-<p><a href="https://claude.ai/artifact/GEQUEXkuQCYJWpHmbpNEFX">Open Shoot Sheets</a></p>
+<main id="m" hidden>
+<h1>Shoot Sheets</h1>
+<a class="btn" id="chrome" href="#">Open in Chrome</a>
+<a class="btn alt" id="here" href="#">Open here instead</a>
+<p>The sheets need the browser you are signed in to Claude with.</p>
+</main>
+<script>
+(function(){
+  var path='claude.ai/artifact/GEQUEXkuQCYJWpHmbpNEFX'+location.hash;
+  var ua=navigator.userAgent;
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var inChrome=/CriOS/.test(ua);
+  // Chrome on the phone, and every computer: go straight to the sheets.
+  if(!ios||inChrome){location.replace('https://'+path);return}
+  // An iPhone or iPad outside Chrome (the Claude app's own browser, Safari): hand the link to the Chrome app.
+  document.getElementById('chrome').href='googlechromes://'+path;
+  document.getElementById('here').href='https://'+path;
+  document.getElementById('m').hidden=false;
+  location.href='googlechromes://'+path;
+})();
+</script>
 </body>
 </html>
